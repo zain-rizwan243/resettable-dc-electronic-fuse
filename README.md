@@ -8,7 +8,6 @@ short occurs. The circuit idea was found online and is simulated in Proteus.
 ## Features
 - Fast shutoff on a hard short circuit
 - Resettable with a momentary push button, no fuse to replace
-- Latches on after the button is released
 - Current sensing with a toroidal transformer, with the sensing side isolated
   from the gate drive by an optocoupler
 
