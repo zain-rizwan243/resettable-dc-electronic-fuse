@@ -12,15 +12,15 @@ short occurs. The circuit idea was found online and is simulated in Proteus.
   from the gate drive by an optocoupler
 
 ## Possible Uses
-- Learning how a resettable electronic fuse works
-- Testing current-sense and latching ideas in simulation
+- Protecting low-voltage DC loads from short circuits
+- A resettable alternative to replacing a blown fuse
 
 ## Components
 - IRFZ44N N-channel MOSFET
 - PC817 optocoupler
 - Toroidal current-sense transformer (modeled as TRAN-2P2S, 10 uH primary / 1 mH secondary)
 - 100 nF gate-source capacitor (C1)
-- 1N4148 diode (protects the optocoupler LED)
+- 1N4007 diode (protects the optocoupler LED)
 - Momentary push button
 - 12V load
 
@@ -36,7 +36,7 @@ short occurs. The circuit idea was found online and is simulated in Proteus.
    primary induces a voltage pulse on the secondary.
 4. The pulse lights the LED inside the PC817, which discharges C1 to 0V and
    turns the MOSFET off, cutting power to the load.
-5. A reverse 1N4148 diode across the PC817 LED (pins 1 and 2) protects it from
+5. A reverse 1N4007 diode across the PC817 LED (pins 1 and 2) protects it from
    negative flyback voltage spikes when the current cuts off.
 6. Tapping the button again resets the circuit.
 
@@ -80,5 +80,5 @@ reel); the Proteus model and the changes above are the author's own work.
 - [ ] Real-life testing
 
 ## Author
-Zain Rizwan - Electrical Engineer
+Zain Rizwan - Electrical Engineer<br>
 Personal Experimental Project (2026)
