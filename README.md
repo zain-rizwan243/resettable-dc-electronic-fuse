@@ -1,15 +1,16 @@
 # Resettable DC Electronic Fuse (Proteus Simulation)
 
-A fast-acting, resettable DC short circuit protection circuit. A push button
-latches an IRFZ44N MOSFET on to power the load, and a toroidal current-sense
-transformer with a PC817 optocoupler shuts the MOSFET off the moment a hard
-short occurs. The circuit idea was found online and is simulated in Proteus.
+A resettable DC short circuit protection circuit. A push button latches an
+IRFZ44N MOSFET on to power the load, and a toroidal inductor with a PC817
+optocoupler turns the MOSFET off when a hard short occurs. The circuit idea
+was found online and is simulated in Proteus.
 
 ## Features
 - Fast shutoff on a hard short circuit
-- Resettable with a momentary push button, no fuse to replace
-- Current sensing with a toroidal transformer, with the sensing side isolated
-  from the gate drive by an optocoupler
+- Resettable with a push button, no fuse to replace
+- Latches on after the button is released
+- Current sensing with a toroidal inductor, coupled to the MOSFET gate
+  through an optocoupler
 
 ## Possible Uses
 - Protecting low-voltage DC loads from short circuits
@@ -18,41 +19,46 @@ short occurs. The circuit idea was found online and is simulated in Proteus.
 ## Components
 - IRFZ44N N-channel MOSFET
 - PC817 optocoupler
-- Toroidal current-sense transformer (modeled as TRAN-2P2S, 10 uH primary / 1 mH secondary)
-- 100 nF gate-source capacitor (C1)
+- Toroidal inductor (22 uH for real hardware)
+- 100 nF gate-source capacitor (C1, added for the simulation)
 - 1N4007 diode (protects the optocoupler LED)
-- Momentary push button
+- Push button
 - 12V load
+
+In Proteus, the toroidal inductor is modeled with a TRAN-2P2S transformer.
 
 ## Software
 - Proteus v8.10
+- KiCad (for the planned PCB)
 
 ## How It Works
-1. Tapping the push button charges C1 to 12V, which turns the MOSFET on and
-   powers the load. C1 holds the charge, so the circuit stays latched on.
-2. The ground wire of the load passes through the primary of the toroidal
-   transformer.
-3. During a short circuit, the sudden current surge (di/dt) through the
-   primary induces a voltage pulse on the secondary.
-4. The pulse lights the LED inside the PC817, which discharges C1 to 0V and
-   turns the MOSFET off, cutting power to the load.
+1. Tapping the push button charges the MOSFET gate (C1 in the simulation) to
+   12V, which turns the MOSFET on and powers the load. The charge holds the
+   circuit latched on.
+2. The ground wire of the load passes through the toroidal inductor.
+3. During a short circuit, the sudden surge in current (di/dt) makes the
+   inductor produce a voltage spike.
+4. The spike lights the LED inside the PC817. The other side of the
+   optocoupler is connected to the MOSFET gate, so it pulls the gate to 0V
+   and turns the MOSFET off, cutting power to the load.
 5. A reverse 1N4007 diode across the PC817 LED (pins 1 and 2) protects it from
    negative flyback voltage spikes when the current cuts off.
 6. Tapping the button again resets the circuit.
 
 ## Changes Made for the Proteus Simulation
 Proteus cannot pass a wire through an inductor, so the toroidal inductor is
-modeled as a transformer. A few other changes were needed for the simulation
-to run correctly:
+replaced by a transformer in the simulation. A few other changes were also
+needed:
 - **Toroidal inductor modeled as a transformer (TRAN-2P2S):** the load current
   flows through the primary and the secondary drives the PC817 LED, which
-  behaves like the toroid in the original circuit. In real hardware, a 22 uH
-  toroidal inductor can be used.
+  behaves like the toroidal inductor in the original circuit.
 - **Added a 100 nF gate-source capacitor (C1):** stops Proteus's instant
   power-on spike from falsely turning on the floating MOSFET gate at startup,
   while still holding enough charge to latch the circuit on.
 - **Grounded the transformer secondary (AC2 to GND):** lets the Proteus SPICE
   solver resolve the isolated winding.
+- **Connected the PC817 emitter (pin 3) to the MOSFET source instead of
+  ground:** so it fully discharges C1 during a fault.
 - **Increased the push button off-resistance to 100 G-ohm:** stops Proteus's
   default switch leakage from slowly recharging C1 and turning the load back on
   after it trips.
@@ -71,8 +77,7 @@ to run correctly:
 - `SCP_Circuit.pdsprj` - Proteus project file
 
 **Note:** The circuit works in theory and in the Proteus simulation. Real-life
-testing is pending. The circuit idea comes from an online video (Facebook
-reel); the Proteus model and the changes above are the author's own work.
+testing is pending. The circuit idea comes from an online video; the Proteus model and the changes above are the author's own work.
 
 ## Project Status
 - [x] Proteus simulation
