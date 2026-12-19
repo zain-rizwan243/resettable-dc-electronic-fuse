@@ -91,7 +91,8 @@ A simple, small PCB designed in KiCad.
 
 ## Repository Contents
 - `SCP_Circuit.pdsprj` - Proteus project file
-- - `SCP_Circuit.kicad_pro`, `SCP_Circuit.kicad_sch`, `SCP_Circuit.kicad_pcb` - KiCad 7.0 project
+- `SCP_Circuit.kicad_pro`, `SCP_Circuit.kicad_sch`, `SCP_Circuit.kicad_pcb` - KiCad 7.0 project
+- `SCP_Circuit`.pdf - plot of the PCB layout
 
 **Note:** The circuit works in theory and in the Proteus simulation. Real-life
 testing is pending. The circuit idea comes from an online video; the Proteus model and the changes above are the author's own work.
