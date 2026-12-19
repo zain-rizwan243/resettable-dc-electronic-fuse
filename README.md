@@ -29,7 +29,7 @@ In Proteus, the toroidal inductor is modeled with a TRAN-2P2S transformer.
 
 ## Software
 - Proteus v8.10
-- KiCad (for the planned PCB)
+- KiCad 7.0
 
 ## How It Works
 1. Tapping the push button charges the MOSFET gate (C1 in the simulation) to
@@ -73,15 +73,32 @@ needed:
 <img width="620" height="432" alt="image" src="https://github.com/user-attachments/assets/69034d0c-eaf0-488f-88f9-0a1354559157" />
 </p>
 
+## PCB Design
+A simple, small PCB designed in KiCad.
+- Board size: 23.4 mm x 59.4 mm
+- Single layer, using only the bottom layer with a filled ground zone
+- Thicker traces on the drain and source sides for the load current
+- Two mounting holes for an 18AWG wire, soldered in as a jumper that passes
+  through the toroidal inductor
+- Designed for 12V and for home fabrication with 1 oz copper
+
+<p align="center">
+<img width="80.1%" alt="image" src="https://github.com/user-attachments/assets/974600ca-bce1-4ad8-bda1-b38be0ddb374" />
+<img width="80%" alt="image" src="https://github.com/user-attachments/assets/d0a3c428-29a5-4342-b1f1-8bb7235b6f02" />
+</p>
+
+
+
 ## Repository Contents
 - `SCP_Circuit.pdsprj` - Proteus project file
+- - `SCP_Circuit.kicad_pro`, `SCP_Circuit.kicad_sch`, `SCP_Circuit.kicad_pcb` - KiCad 7.0 project
 
 **Note:** The circuit works in theory and in the Proteus simulation. Real-life
 testing is pending. The circuit idea comes from an online video; the Proteus model and the changes above are the author's own work.
 
 ## Project Status
 - [x] Proteus simulation
-- [ ] PCB design
+- [x] PCB design
 - [ ] Real-life testing
 
 ## Author
